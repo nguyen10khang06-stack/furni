@@ -10,13 +10,13 @@ class IndexView(TemplateView):
 
 
 class AboutView(ListView):
-    template_name = "about.html"
+    template_name = "first_app/about.html"
     model = About
     context_object_name = "abouts"
 
 
 class AboutDetailView(DetailView):
-    template_name = "about_detail.html"
+    template_name = "first_app/about_detail.html"
     model = About
     context_object_name = "about"
 
@@ -44,7 +44,7 @@ class AboutDeleteView(DeleteView):
 
 
 class BlogView(ListView):
-    template_name = "blog.html"
+    template_name = "first_app/blog.html"
     model = Blog
     context_object_name = "blogs"
 
@@ -78,14 +78,14 @@ class BlogDeleteView(DeleteView):
 
 
 class ShopView(ListView):
-    template_name = "shop.html"
+    template_name = "first_app/shop.html"
     context_object_name = "shops"
     model = Shop
 
 
 class ShopDetailView(DetailView):
     model = Shop
-    template_name = "shop_detail.html"
+    template_name = "first_app/shop_detail.html"
     context_object_name = "shop_detail"
 
     def get_context_data(self, **kwargs):
@@ -112,20 +112,20 @@ class ShopDeleteView(DeleteView):
 
 
 class CartView(TemplateView):
-    template_name = "cart.html"
+    template_name = "first_app/cart.html"
 
 
 class CheckoutView(TemplateView):
-    template_name = "checkout.html"
+    template_name = "first_app/checkout.html"
 
 
 class ContactView(TemplateView):
-    template_name = "contact.html"
+    template_name = "first_app/contact.html"
 
 
 class ServicesView(TemplateView):
-    template_name = "services.html"
+    template_name = "first_app/services.html"
 
 
 class ThankyouView(TemplateView):
-    template_name = "thankyou.html"
+    template_name = "first_app/thankyou.html"
