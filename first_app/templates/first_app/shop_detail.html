@@ -2,54 +2,83 @@
 {% load static %}
 {% block body_block %}
 
-{% if shop_detail %}
-<!-- About Start -->
-<div class="about wow fadeInUp" data-wow-delay="0.1s">
+<div class="untree_co-section">
     <div class="container">
+        {% if shop_detail %}
         <div class="row align-items-center">
             <div class="col-lg-5 col-md-6">
                 <div class="about-img">
-                    <img src="{{ shop_detail.image }}" alt="Image" style="width: 300px; height: 400px">
+                    <img src="{{ shop_detail.image }}" alt="{{ shop_detail.name }}"
+                         style="width: 100%; height: 400px; object-fit: cover;">
                 </div>
             </div>
             <div class="col-lg-7 col-md-6">
                 <div class="section-header text-left">
-                    <p>{{ shop_detail.name }}</p>
+                    <h2 class="display-5">{{ shop_detail.name }}</h2>
+                    <p class="lead"><strong>Giá: ${{ shop_detail.price }}</strong></p>
                 </div>
-                <div class="about-text">
+                <div class="about-text mb-4">
                     <p>{{ shop_detail.description }}</p>
+                </div>
+
+                <button type="button" class="btn btn-success btn-lg cart"
+                        data-id="{{ shop_detail.pk }}"
+                        data-name="{{ shop_detail.name }}"
+                        data-price="{{ shop_detail.price }}">
+                    🛒 Thêm vào Giỏ Hàng
+                </button>
+                <hr>
+
+                <div class="mt-4">
+                    <a href="{% url 'shop_update' shop_detail.pk %}" class="btn btn-warning me-2">Update</a>
+                    <a href="{% url 'shop_delete' shop_detail.pk %}" class="btn btn-danger me-2">Delete</a>
+                    <a href="{% url 'shop_create' %}" class="btn btn-primary">Create New</a>
                 </div>
             </div>
         </div>
-        <a href="{% url 'shop_update' shop_detail.pk %}" class="btn btn-warning">Update</a>
-        <a href="{% url 'shop_delete' shop_detail.pk %}" class="btn btn-danger">Delete</a>
-        <a href="{% url 'shop_create' %}" class="btn btn-primary">Create</a>
+        {% else %}
+        <p>Không tìm thấy sản phẩm này.</p>
+        {% endif %}
     </div>
 </div>
-<!-- About End -->
-{% else %}
-<p>No access</p>
-{% endif %}
+<hr class="my-5">
 
-<!-- Service Start -->
 <div class="untree_co-section product-section before-footer-section">
     <div class="container">
         <div class="row">
-            {% for item in shops %}
-            <div class="col-12 col-md-4 col-lg-3 mb-5">
-                <a class="product-item" href="{% url 'shop_detail' pk=item.pk %}">
-                    <img src="{{ item.image }}" class="img-fluid product-thumbnail" style="height: 400px">
-                    <h3 class="product-title">{{ item.name }}</h3>
-                    <strong class="product-price">{{ item.price }}</strong>
-                    <span class="icon-cross">
-                <img src="{% static 'images/cross.svg' %}" class="img-fluid">
-            </span>
-                </a>
+            <div class="col-12">
+                <h2 class="section-title mb-5">Sản phẩm liên quan</h2>
             </div>
+        </div>
+        <div class="row">
+            {% if shops %}
+            {% for item in shops %}
+            {% if item.pk != shop_detail.pk %}
+            <div class="col-12 col-md-4 col-lg-3 mb-5">
+                <div class="product-item">
+                    <a href="{% url 'shop_detail' pk=item.pk %}" class="product-item-link">
+                        <img src="{{ item.image }}" class="img-fluid product-thumbnail"
+                             style="height: 400px; object-fit: cover;">
+                        <h3 class="product-title">{{ item.name }}</h3>
+                        <strong class="product-price">${{ item.price }}</strong>
+                    </a>
+
+                    <button type="button" class="btn btn-secondary cart icon-cross"
+                            data-id="{{ item.pk }}"
+                            data-name="{{ item.name }}"
+                            data-price="{{ item.price }}">
+                        <img src="{% static 'images/cross.svg' %}" class="img-fluid">
+                    </button>
+                </div>
+            </div>
+            {% endif %}
             {% endfor %}
+            {% else %}
+            <div class="col-12">
+                <p>Không có sản phẩm liên quan nào.</p>
+            </div>
+            {% endif %}
         </div>
     </div>
 </div>
-<!-- Service End -->
-
 {% endblock %}

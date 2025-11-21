@@ -1,4 +1,5 @@
 from django.urls import path
+
 from . import views
 
 urlpatterns = [
@@ -32,4 +33,8 @@ urlpatterns = [
     path('contact/', views.ContactView.as_view(), name='contact'),
     path('services/', views.ServicesView.as_view(), name='services'),
     path('thankyou/', views.ThankyouView.as_view(), name='thankyou'),
+
+    path('register/', views.register, name='register'),
+    path('login/', views.user_login, name='login'),  # <-- SỬA: Đặt tên là 'login'
+    path('logout/', views.user_logout, name='logout'),
 ]

@@ -5,17 +5,27 @@
 <div class="untree_co-section product-section before-footer-section">
     <div class="container">
         <div class="row">
+            <div class="col-12 text-end mb-4">
+                <a href="{% url 'shop_create' %}" class="btn btn-primary">Thêm sản phẩm mới</a>
+            </div>
             {% if shops %}
             {% for shop in shops %}
-            <div class="col-12 col-md-4 col-lg-3 mb-5">
-                <a class="product-item" href="{% url 'shop_detail' pk=shop.pk %}">
-                    <img src="{{ shop.image }}" class="img-fluid product-thumbnail" style="height: 400px">
-                    <h3 class="product-title">{{ shop.name }}</h3>
-                    <strong class="product-price">{{ shop.price }}</strong>
-                    <span class="icon-cross">
-                                <img src="{% static 'images/cross.svg' %}" class="img-fluid">
-                            </span>
-                </a>
+            <div class="col-12 col-md-4 col-lg-3">
+                <div class="product-item">
+                    <a href="{% url 'shop_detail' pk=shop.pk %}">
+                        <img src="{{ shop.image }}" class="img-fluid product-thumbnail w-100" style="height: 400px">
+                        <h3 class="product-title ">{{ shop.name }}</h3>
+                        <strong class="product-price">${{ shop.price }}</strong>
+                    </a>
+                    <a href="#" class="btn btn-secondary cart"
+                       data-id="{{ shop.pk }}"
+                       data-name="{{ shop.name }}"
+                       data-price="{{ shop.price }}">
+                        <span class="icon-cross">
+                            <img src="{% static 'images/cross.svg' %}" class="img-fluid">
+                        </span>
+                    </a>
+                </div>
             </div>
             {% endfor %}
             {% else %}

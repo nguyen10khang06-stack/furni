@@ -10,7 +10,6 @@
     <meta name="description" content=""/>
     <meta name="keywords" content="bootstrap, bootstrap4"/>
 
-    <!-- Bootstrap CSS -->
     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link href="{% static 'css/tiny-slider.css' %}" rel="stylesheet">
@@ -19,7 +18,6 @@
 </head>
 
 <body>
-<!-- Start Header/Navigation -->
 <nav class="custom-navbar navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
 
     <div class="container">
@@ -40,47 +38,38 @@
                 <li><a class="nav-link" href="{% url 'services' %}">Services</a></li>
                 <li><a class="nav-link" href="{% url 'blog' %}">Blog</a></li>
                 <li><a class="nav-link" href="{% url 'contact' %}">Contact us</a></li>
+                <li class="nav-item">
+    <a class="nav-link" href="{% url 'register' %}">Register</a>
+</li>
+{% if user.is_authenticated %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+    </li>
+{% else %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'login' %}">Login</a>
+    </li>
+{% endif %}
             </ul>
 
             <ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
-                <li><a class="nav-link" href="#"><img src="{% static 'images/user.svg' %}" alt=""></a></li>
-                <li><a class="nav-link" href="{% url 'cart' %}"><img src="{% static 'images/cart.svg' %}"></a></li>
+                <li><a class="nav-link" href="#"><img src="{% static 'images/user.svg' %}"></a></li>
+                <li>
+                    <a href="{% url 'cart' %}" class="nav-link" id="cart"
+                       data-bs-toggle="popover"
+                       data-bs-placement="bottom"
+                       data-bs-html="true"
+                       tabindex="0">
+                        <img src="{% static 'images/cart.svg' %}">
+                    </a>
+                </li>
             </ul>
         </div>
     </div>
 
 </nav>
-<!-- End Header/Navigation -->
+{% block body_block %}{% endblock %}
 
-<!-- Start Hero Section -->
-<div class="hero">
-    <div class="container">
-        <div class="row justify-content-between">
-            <div class="col-lg-5">
-                <div class="intro-excerpt">
-                    <h1>Modern Interior <span clsas="d-block">Design Studio</span></h1>
-                    <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam
-                        vulputate velit imperdiet dolor tempor tristique.</p>
-                    <p>
-                        <a href="{% url 'cart' %}" class="btn btn-secondary me-2">Shop Now</a>
-                        <a href="{% url 'shop' %}" class="btn btn-white-outline">Explore</a>
-                    </p>
-                </div>
-            </div>
-            <div class="col-lg-7">
-                <div class="hero-img-wrap">
-                    <img src="{% static 'images/couch.png' %}" class="img-fluid">
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- End Hero Section -->
-
-{% block body_block %}
-{% endblock %}
-
-<!-- Start Footer Section -->
 <footer class="footer-section">
     <div class="container relative">
 
@@ -92,7 +81,7 @@
             <div class="col-lg-8">
                 <div class="subscription-form">
                     <h3 class="d-flex align-items-center"><span class="me-1"><img
-                            src="{% static 'images/envelope-outline.svg' %}" alt="Image" class="img-fluid"></span><span>Subscribe to Newsletter</span>
+                            src="{% static 'images/envelope-open-o.svg' %}" alt="Image" class="img-fluid"></span><span>Subscribe to Newsletter</span>
                     </h3>
 
                     <form action="#" class="row g-3">
@@ -104,7 +93,7 @@
                         </div>
                         <div class="col-auto">
                             <button class="btn btn-primary">
-                                <span class="fa fa-paper-plane"></span>
+                                <span class="d-none d-xl-inline-block">Subscribe</span>
                             </button>
                         </div>
                     </form>
@@ -116,9 +105,8 @@
         <div class="row g-5 mb-5">
             <div class="col-lg-4">
                 <div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">Furni<span>.</span></a></div>
-                <p class="mb-4">Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus
-                    malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.
-                    Pellentesque habitant</p>
+                <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate
+                    velit imperdiet dolor tempor tristique. Pellentesque habitant</p>
 
                 <ul class="list-unstyled custom-social">
                     <li><a href="#"><span class="fa fa-brands fa-facebook-f"></span></a></li>
@@ -132,10 +120,10 @@
                 <div class="row links-wrap">
                     <div class="col-6 col-sm-6 col-md-3">
                         <ul class="list-unstyled">
-                            <li><a href="#">About us</a></li>
-                            <li><a href="#">Services</a></li>
-                            <li><a href="#">Blog</a></li>
-                            <li><a href="#">Contact us</a></li>
+                            <li><a href="{% url 'about' %}">About us</a></li>
+                            <li><a href="{% url 'services' %}">Services</a></li>
+                            <li><a href="{% url 'blog' %}">Blog</a></li>
+                            <li><a href="{% url 'contact' %}">Contact us</a></li>
                         </ul>
                     </div>
 
@@ -150,7 +138,7 @@
                     <div class="col-6 col-sm-6 col-md-3">
                         <ul class="list-unstyled">
                             <li><a href="#">Jobs</a></li>
-                            <li><a href="#">Our team</a></li>
+                            <li><a href="#">Our Team</a></li>
                             <li><a href="#">Leadership</a></li>
                             <li><a href="#">Privacy Policy</a></li>
                         </ul>
@@ -188,13 +176,140 @@
 
     </div>
 </footer>
-<!-- End Footer Section -->
-
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
 <script src="{% static 'js/tiny-slider.js' %}"></script>
 <script src="{% static 'js/custom.js' %}"></script>
-<script src="{% static 'js/cart.js' %}"></script>
 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // load cart
+  let cart = {};
+  try {
+    cart = JSON.parse(localStorage.getItem('cart')) || {};
+  } catch (e) {
+    cart = {};
+  }
+  console.log("Cart loaded:", cart);
+  updateCartButton();
+  DisplayCart(cart);
+
+  // event delegation: click nút thêm giỏ (class .cart)
+  // Sử dụng $(document).on() vì đây là jQuery và an toàn nhất
+  $(document).on('click', '.cart', function (e) {
+    // nếu button nằm trong form type=button thì không submit
+    e.preventDefault();
+
+    // lấy data attributes
+    const id = $(this).data('id')?.toString();
+    const name = $(this).data('name') || 'No name';
+    // Price thường là float, cần chuyển thành số để tính toán
+    const price = parseFloat($(this).data('price')) || 0;
+
+    if (!id) {
+      console.warn('Cart button clicked but no data-id found on element', this);
+      return;
+    }
+
+    if (!cart[id]) {
+      cart[id] = { name: name, price: price, qty: 1 };
+    } else {
+      cart[id].qty += 1;
+    }
+
+    console.log("Updated cart:", cart);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartButton();
+    DisplayCart(cart);
+    console.table(cart); // debug: hiển thị bảng dễ nhìn
+  });
+
+  // cập nhật text trên nút Cart
+  function updateCartButton() {
+    // Tính tổng số lượng item, không phải tổng số sản phẩm khác nhau
+    let totalQty = 0;
+    Object.keys(cart).forEach(id => {
+        totalQty += cart[id].qty;
+    });
+    // Hiển thị số lượng item khác nhau
+    const count = Object.keys(cart).length;
+
+    // Cập nhật text trên nút
+    const cartBtn = document.getElementById('cart');
+    if(cartBtn) {
+        cartBtn.innerText = `Cart(${count})`; // Hiển thị số lượng loại sản phẩm
+    }
+  }
+
+  // hiển thị nội dung popover; đảm bảo dispose() popover cũ trước khi re-init
+  function DisplayCart(cartObj) {
+    const cartBtn = document.getElementById('cart');
+    if (!cartBtn) return;
+
+    let cartString = "<h6>🛒 Giỏ hàng của bạn</h6><hr>";
+    let totalAmount = 0;
+
+    const ids = Object.keys(cartObj);
+    if (ids.length === 0) {
+      cartString += "<p>Giỏ hàng trống.</p>";
+    } else {
+      let idx = 1;
+      ids.forEach(id => {
+        const it = cartObj[id];
+        const itemTotal = it.price * it.qty;
+        totalAmount += itemTotal;
+        cartString += `<div style="margin-bottom:6px">${idx}. <strong>${escapeHtml(it.name)}</strong> — ${it.qty} × ${it.price.toFixed(2)}$</div>`;
+        idx++;
+      });
+      // Hiển thị tổng tiền và nút hành động
+      cartString += `<hr>
+                     <p><strong>Tổng cộng: ${totalAmount.toFixed(2)}$</strong></p>
+                     <a href="{% url 'cart' %}" class="btn btn-sm btn-primary me-2">Xem chi tiết</a>
+                     <button id="clear-cart" class="btn btn-sm btn-danger">Xóa toàn bộ</button>`;
+    }
+
+    // Kiểm tra và dispose popover cũ
+    if (typeof bootstrap !== 'undefined') {
+        const existing = bootstrap.Popover.getInstance(cartBtn);
+        if (existing) existing.dispose();
+
+        cartBtn.setAttribute('data-bs-content', cartString);
+
+        // tạo popover mới với trigger focus (bấm sẽ mở, click ngoài sẽ đóng)
+        new bootstrap.Popover(cartBtn, { html: true, trigger: 'focus' });
+
+        // add listener cho nút xóa trong popover
+        setTimeout(() => {
+          const clearBtn = document.getElementById('clear-cart');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+              cart = {};
+              localStorage.setItem('cart', JSON.stringify(cart));
+              updateCartButton();
+              DisplayCart(cart);
+              // close popover
+              const p = bootstrap.Popover.getInstance(cartBtn);
+              if (p) p.hide();
+              // Nếu đang ở trang cart.html, cần reload
+              if (window.location.pathname.endsWith("/cart/") || window.location.pathname.endsWith("/cart")) {
+                window.location.reload();
+              }
+            });
+          }
+        }, 50);
+    }
+  }
+
+  // small helper to escape HTML
+  function escapeHtml(unsafe) {
+    return String(unsafe)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+});
+</script>
 </body>
-
 </html>

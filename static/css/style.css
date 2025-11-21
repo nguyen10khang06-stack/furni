@@ -1,113 +1,104 @@
 /* ========================= */
-/* HIỆU ỨNG ĐẸP & KHÁC 100% */
+/* HIỆU ỨNG ĐEN TRẮNG – NO COLOR CHANGE */
 /* ========================= */
 
-/* --- Link hover --- */
+/* Link underline trắng */
 a {
   position: relative;
-  transition: color 0.5s ease;
+  transition: text-shadow 0.3s ease;
 }
 a:after {
   content: "";
   position: absolute;
-  left: 50%;
+  left: 0;
   bottom: -4px;
   width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #ff7eb3, #ff758c, #ff4c29);
-  transition: all 0.4s ease;
+  height: 3px;
+  background: currentColor;       /* Không đổi màu */
+  transition: width 0.3s ease;
 }
 a:hover {
-  color: #ff4c29;
+  text-shadow: 0 0 8px;           /* hiệu ứng – không đổi màu chữ */
 }
 a:hover:after {
-  left: 0;
   width: 100%;
 }
 
-/* --- Navbar glow --- */
+/* Navbar glow */
 .custom-navbar {
-  box-shadow: 0 0 20px rgba(255,76,41,0.3);
-}
-.custom-navbar .navbar-brand {
-  text-shadow: 0 0 10px rgba(255,120,80,0.6);
+  box-shadow: 0 0 20px;
 }
 
-/* --- Hero parallax + float --- */
+/* Hero float + glow trắng đen */
 .hero .hero-img-wrap img {
-  animation: heroFloat 8s ease-in-out infinite;
-  transform-origin: center;
+  animation: heroFloat 6s ease-in-out infinite, neonGlow 3s ease-in-out infinite;
 }
 @keyframes heroFloat {
-  0%,100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-25px) scale(1.05); }
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes neonGlow {
+  0%,100% { filter: drop-shadow(0 0 8px #fff); }
+  50% { filter: drop-shadow(0 0 15px #000); }
 }
 
-/* --- Button ripple + gradient --- */
+/* Button hover không đổi màu */
 .btn {
-  background: linear-gradient(135deg, #ff758c, #ff4c29);
   border: none;
-  position: relative;
-  overflow: hidden;
-  color: #fff !important;
+  font-weight: bold;
+  letter-spacing: 1px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.btn:after {
-  content: "";
-  position: absolute;
-  left: 50%; top: 50%;
-  width: 0; height: 0;
-  background: rgba(255,255,255,0.5);
-  border-radius: 100%;
-  transform: translate(-50%, -50%);
-  transition: width 0.6s ease, height 0.6s ease;
 }
 .btn:hover {
   transform: scale(1.1);
-  box-shadow: 0 8px 25px rgba(255,76,41,0.4);
-}
-.btn:hover:after {
-  width: 300%; height: 300%;
+  box-shadow: 0 0 20px #fff, 0 0 35px #000; /* glow nhưng không đổi màu chữ/nền */
 }
 
-/* --- Product item tilt 3D --- */
+/* Product item 3D – không đổi màu */
 .product-section .product-item {
   perspective: 1000px;
-  transition: transform 0.6s ease, box-shadow 0.6s ease;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
 }
 .product-section .product-item:hover {
-  transform: rotateY(15deg) rotateX(10deg) scale(1.05);
-  box-shadow: 0 25px 40px rgba(0,0,0,0.35);
+  transform: rotateY(10deg) rotateX(6deg) scale(1.05);
+  box-shadow: 0 0 25px #fff, 0 0 40px #000;
 }
-.product-section .product-item:before {
+
+/* Blog overlay – giữ nguyên màu gốc */
+.blog-section .post-entry .post-thumbnail {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.blog-section .post-entry .post-thumbnail:after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, rgba(255,76,41,0.15), rgba(255,200,150,0.1));
+  background: rgba(255,255,255,0.15);
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.5s ease;
 }
-.product-section .product-item:hover:before {
-  opacity: 1;
-}
-
-/* --- Blog thumbnail glass blur --- */
-.blog-section .post-entry .post-thumbnail img {
-  border-radius: 15px;
-  transition: all 0.8s ease;
+.blog-section .post-entry:hover .post-thumbnail:after {
+  opacity: 1;  /* không đổi màu ảnh */
 }
 .blog-section .post-entry:hover .post-thumbnail img {
-  transform: scale(1.15);
-  filter: brightness(1.1) saturate(1.2) blur(2px);
+  transform: scale(1.1);
+  filter: grayscale(100%) brightness(1.1);  /* chỉ hiệu ứng */
+  transition: all 0.5s ease;
 }
 
-/* --- Testimonial slider fade + slide + zoom --- */
+/* Slider fade – không đổi màu */
 .tns-slider .tns-item {
   opacity: 0;
-  transform: translateX(50px) scale(0.9);
-  transition: all 0.9s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  transform: scale(0.9);
+  filter: blur(3px) grayscale(100%);
+  transition: all 0.8s ease;
 }
 .tns-slider .tns-slide-active {
   opacity: 1;
-  transform: translateX(0) scale(1);
+  transform: scale(1);
+  filter: blur(0) grayscale(100%);
+  box-shadow: 0 0 20px #fff, 0 0 35px #000;
 }

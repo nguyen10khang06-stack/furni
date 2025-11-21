@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db import models
 
 
@@ -34,8 +35,17 @@ class About(models.Model):
 
 class Blog(models.Model):
     image = models.TextField()
-    name = models.CharField()
+    name = models.CharField(max_length=255)
     content = models.TextField()
 
     def __str__(self):
         return self.name
+
+
+class UserProfileInfo(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    portfolio = models.URLField(blank=True)
+    picture = models.ImageField(upload_to='profile_pics', blank=True)
+
+    def __str__(self):
+        return self.user.username

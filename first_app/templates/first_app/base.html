@@ -44,7 +44,10 @@
 
             <ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
                 <li><a class="nav-link" href="#"><img src="{% static 'images/user.svg' %}" alt=""></a></li>
-                <li><a class="nav-link" href="{% url 'cart' %}"><img src="{% static 'images/cart.svg' %}"></a></li>
+                <li><a class="nav-link" href="{% url 'cart' %}" id="cart"
+   data-bs-toggle="popover" data-bs-placement="bottom" tabindex="0">
+    <img src="{% static 'images/cart.svg' %}">
+</a></li>
             </ul>
         </div>
     </div>
@@ -194,7 +197,128 @@
 <script src="{% static 'js/tiny-slider.js' %}"></script>
 <script src="{% static 'js/custom.js' %}"></script>
 <script src="{% static 'js/cart.js' %}"></script>
+...
+<script src="{% static 'js/custom.js' %}"></script>
 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // load cart
+  let cart = {};
+  try {
+    cart = JSON.parse(localStorage.getItem('cart')) || {};
+  } catch (e) {
+    cart = {};
+  }
+  console.log("Cart loaded:", cart);
+  updateCartButton();
+  DisplayCart(cart);
+
+  // event delegation: click nút thêm giỏ (class .cart)
+  $(document).on('click', '.cart', function (e) {
+    // nếu button nằm trong form type=button thì không submit
+    e.preventDefault();
+
+    // lấy data attributes
+    const id = $(this).data('id')?.toString();
+    const name = $(this).data('name') || 'No name';
+    const price = $(this).data('price') || 0;
+
+    if (!id) {
+      console.warn('Cart button clicked but no data-id found on element', this);
+      return;
+    }
+
+    if (!cart[id]) {
+      // price stored as string/float, convert to number for consistency
+      cart[id] = { name: name, price: parseFloat(price), qty: 1 };
+    } else {
+      cart[id].qty += 1;
+    }
+
+    console.log("Updated cart:", cart);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartButton();
+    DisplayCart(cart);
+    console.table(cart); // debug: hiển thị bảng dễ nhìn
+  });
+
+  // cập nhật text trên nút Cart
+  function updateCartButton() {
+    const count = Object.keys(cart).length;
+    // LƯU Ý: Nếu không dùng jQuery, hãy dùng element.textContent
+    document.getElementById('cart').innerText = `Cart(${count})`;
+  }
+
+  // hiển thị nội dung popover; đảm bảo dispose() popover cũ trước khi re-init
+  function DisplayCart(cartObj) {
+    const cartBtn = document.getElementById('cart');
+    if (!cartBtn) return; // Bảo vệ nếu nút không tồn tại
+
+    let cartString = "<h6>🛒 Giỏ hàng của bạn</h6><hr>";
+
+    const ids = Object.keys(cartObj);
+    if (ids.length === 0) {
+      cartString += "<p>Giỏ hàng trống.</p>";
+    } else {
+      let idx = 1;
+      ids.forEach(id => {
+        const it = cartObj[id];
+        cartString += `<div style="margin-bottom:6px">${idx}. <strong>${escapeHtml(it.name)}</strong> — ${it.qty} × ${it.price}$</div>`;
+        idx++;
+      });
+      // thêm nút xóa toàn bộ (ví dụ)
+      cartString += `<hr><a href="{% url 'cart' %}" class="btn btn-sm btn-primary me-2">Đến Giỏ Hàng</a><button id="clear-cart" class="btn btn-sm btn-danger">Xóa toàn bộ</button>`;
+    }
+
+    // dispose nếu đã tồn tại
+    // Giả định bạn đã link thư viện Bootstrap JS (chứa Popover)
+    // Nếu bạn không dùng jQuery, bạn cần đảm bảo biến `bootstrap` có sẵn.
+    if (typeof bootstrap !== 'undefined') {
+        const existing = bootstrap.Popover.getInstance(cartBtn);
+        if (existing) existing.dispose();
+
+        cartBtn.setAttribute('data-bs-content', cartString);
+
+        // tạo popover mới với trigger focus (bấm sẽ mở, click ngoài sẽ đóng)
+        new bootstrap.Popover(cartBtn, { html: true, trigger: 'focus' });
+
+        // add listener cho nút xóa trong popover: dùng setTimeout vì popover DOM mới được render khi focus
+        setTimeout(() => {
+          const clearBtn = document.getElementById('clear-cart');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+              cart = {};
+              localStorage.setItem('cart', JSON.stringify(cart));
+              updateCartButton();
+              DisplayCart(cart);
+              // close popover
+              const p = bootstrap.Popover.getInstance(cartBtn);
+              if (p) p.hide();
+              // Nếu đang ở trang cart.html, cần reload để thấy giỏ hàng rỗng
+              if (window.location.pathname === "{% url 'cart' %}") {
+                window.location.reload();
+              }
+            });
+          }
+        }, 100);
+    } else {
+        console.error("Bootstrap JS/Popover not loaded.");
+    }
+  }
+
+  // small helper to escape HTML
+  function escapeHtml(unsafe) {
+    return String(unsafe)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+});
+</script>
+</body>
+</html>
 </body>
 
 </html>
